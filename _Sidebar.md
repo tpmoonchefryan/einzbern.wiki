@@ -1,26 +1,24 @@
-### TCRN Workflow
+- [文档首页](Home.md)
 
-[简体中文](Home) · [EN](Home-en) · [日本語](Home-ja) · [한국어](Home-ko) · [FR](Home-fr)
+## 使用文档
 
----
+- [概念与词汇表](Glossary.md)
+- [安装向导](Install-Wizard.md)
+- [.ether 结构](Ether-Layout.md)
+- [受管段与 Command Spell](Managed-Sections-and-Command-Spell.md)
+- [变量](Variables.md)
+- [门与配置](Gates.md)
+- [Atelier 工作台](Atelier.md)
+- [多设备与云文件夹](Multi-Device-and-Cloud.md)
+- [从 TCRN Workflow 迁移](Migrating-from-TCRN-Workflow.md)
+- [命令行参考](CLI-Reference.md)
+- [常见问题](FAQ.md)
 
-**文档**
+## 发行说明
 
-- [首页](Home)
-- [快速开始](Quick-Start)
-- [架构总览](Architecture)
-- [命令参考](Command-Reference)
-- [判据与门](Criteria-and-Gates)
-- [仓库布局](Repository-Layout)
-- [已知限制](Known-Limits)
-- [常见问答](FAQ)
-- [信任链与发版](Trust-and-Releases)
+- [各版本发行说明](Release-Notes.md)
+- [Einzbern 2.0.0](Release-Notes-2.0.0.md)
 
----
+## 历史
 
-**仓库**
-
-- [tcrn-workflow](https://github.com/tpmoonchefryan/tcrn-workflow)
-- [tcrn-workflow-helper](https://github.com/tpmoonchefryan/tcrn-workflow-helper)
-
-*每页顶部有该页的语言切换行。*
+- [旧 Wiki 草稿归档](History.md)

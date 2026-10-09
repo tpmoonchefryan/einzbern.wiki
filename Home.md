@@ -1,64 +1,28 @@
-# TCRN Workflow 文档
+# Einzbern 文档
 
-简体中文 · [English](Home-en) · [日本語](Home-ja) · [한국어](Home-ko) · [Français](Home-fr)
-
-**面向 AI Agent 交付的治理框架。它声称的每一项能力，都绑定一条能被机器证伪的判据。**
-
-仓库首页讲这是什么、给谁用、怎么装。这里讲怎么用、它由什么构成、以及它在哪里停止。
-
-<table>
-<tr>
-<td align="center" width="25%">
-
-### 24
-道 P1 门
-
-</td>
-<td align="center" width="25%">
-
-### 122
-条判据
-
-</td>
-<td align="center" width="25%">
-
-### 61
-个守卫
-
-</td>
-<td align="center" width="25%">
-
-### 137
-个 CLI 动词
-
-</td>
-</tr>
-</table>
+从主题页开始阅读。概念、配置和操作说明随引擎版本维护；[历史文档](History.md) 只保存早期 Wiki 草稿，不代表当前行为。
 
 ## 从这里开始
 
-| 页面 | 讲什么 |
-| :--- | :--- |
-| [快速开始](Quick-Start) | 装工具链、跑一遍自证、建第一个工作区 |
-| [架构总览](Architecture) | 五层结构，以及为什么协议层是冻结的 |
-| [命令参考](Command-Reference) | 137 个动词按用途分类，以及怎么自己列出权威清单 |
-| [判据与门](Criteria-and-Gates) | 122 条判据、24 道 P1 门、九组验收门分别管什么 |
-| [仓库布局](Repository-Layout) | 每个目录放什么 |
-| [已知限制](Known-Limits) | 规模上限、单写者、恢复只支持原路径 |
-| [常见问答](FAQ) | 它不治理什么，以及几个常被误读的边界 |
-| [信任链与发版](Trust-and-Releases) | 发行字节怎么被核验，helper 在其中做什么 |
+- [概念与词汇表](Glossary.md)
+- [安装向导](Install-Wizard.md)
+- [.ether 结构](Ether-Layout.md)
+- [受管段与 Command Spell](Managed-Sections-and-Command-Spell.md)
+- [变量](Variables.md)
+- [门与配置](Gates.md)
+- [Atelier 工作台](Atelier.md)
+- [多设备与云文件夹](Multi-Device-and-Cloud.md)
+- [从 TCRN Workflow 迁移](Migrating-from-TCRN-Workflow.md)
+- [命令行参考](CLI-Reference.md)
+- [常见问题](FAQ.md)
 
-## 三件需要先知道的事
+## 发行说明
 
-> [!IMPORTANT]
-> **能力清单以 `commands` 的输出为准，不以任何文档为准。** 文档可能落后于代码，命令目录不会。在文档里看到一个动词名就去猜它的标志，是写出一条从未合法过的命令的标准方式。
+每个版本的发行说明放在本 Wiki 发行说明一章的对应版本下，并按功能模块分为子章节。
 
-> [!WARNING]
-> **门的绿红不是建议。** 判据的覆盖范围改了却没重新证明，构建会失败。这不是风格问题，是硬性的。
+- [各版本发行说明](Release-Notes.md)
+- [Einzbern 2.0.0](Release-Notes-2.0.0.md)
 
-> [!NOTE]
-> **推送、打标签、发版是各自独立的关卡。** 本地测试全绿不等于可以发出去。
+## 历史资料
 
-## 这份文档怎么维护
-
-这些页面不受门约束——改动它们不会让任何仓库变红。因此页面上的每一个数字都必须从源头实测，而不是沿用。产出各数字的命令列在 [判据与门](Criteria-and-Gates) 页。
+- [旧 Wiki 草稿归档](History.md)

@@ -1,57 +1,68 @@
-# 常见问答
+# 常见问题
 
-简体中文 · [English](FAQ-en) · [日本語](FAQ-ja) · [한국어](FAQ-ko) · [Français](FAQ-fr)
+## 我在 AGENTS.md 里改了 Einzbern 写的一段，会被覆盖吗？
 
-### 这和一个带审计日志的任务跟踪器有什么不同？
+不会。引擎只在三处摘要一致时才替换一段；你改过的段原样保留，记录转为待处理。之后用 `rule-resolve` 决定：`overwrite` 写回引擎的正文，`keep` 把你的版本留下（引擎再也不写这一段），`unmanage` 去掉标记、把文字交给你。细节见「受管段与 Command Spell」页。
 
-任务跟踪器记录发生了什么。这里记录的是「一项能力仍然成立」这件事本身，并且在它不再成立时让构建失败。122 条判据每条都带一条实测过的红腿，说明什么改动会让它变红。跟踪器不会因为你的功能坏了而拒绝提交。
+## 编辑器把换行存成了 CRLF，或者在行尾留了空格，算修改吗？
 
-### 为什么没有数据库？
+不算。摘要按归一化之后的正文计算：CRLF 换成 LF，行尾空白去掉，末尾恰好一个换行。
 
-工作区就是文件：规范格式的 JSON 加一条哈希链。这带来三件事——用 `cat` 和 `sha256sum` 就能审计、导出逐字节可复现、没有需要运维的服务。代价是规模上限，见 [已知限制](Known-Limits)。
+## 我删掉了一整段（连同标记），下次渲染会补回来吗？
 
-### Agent 天生适合并行，为什么只允许一个写者？
+不会。标记不在了，引擎就当你移除了这一段，记录转为 `removed`。如果那是一条 Command Spell 原则的段，它的状态变为 `removed-from-file`；想重新写入，在 Atelier 里先停用再启用这条原则（`rule-disable` 再 `rule-enable`）。
 
-单写者约束管的是**一个工作区的事件链**，不是你的 Agent 数量。并行的形态是多个工作区，每个是独立的单写者域，共用一份框架检出和一个信任根。
+## 引擎改写文件之前会备份吗？备份在哪里？
 
-在一条链内部串行化，是「历史可重放且防篡改」这个性质的代价。两个写者并发追加，哈希相扣的顺序就不再是单一事实，链能证明的东西随之消失。
+会。替换之前先把原文件复制到设备目录下的 `backups/<UTC 时间>/managed-sections/`（设备目录缺省是 `~/.einzbern/`）。`agents-render`、`rule-resolve`、`rule-enable` 与 `rule-disable` 的回执都给出备份目录。
 
-### 「零运行时依赖」是什么意思？
+## AGENTS.md 的受管段标记写坏了怎么办？
 
-`package.json` 的 `dependencies` 和 `optionalDependencies` 都是空的。这是这个框架自身的性质。你用它管理的项目有什么依赖，它不管。
+引擎拒绝写这个文件，报 `MANAGED_SECTION_MALFORMED` 并指出行号。`agents-render` 先规划 AGENTS.md 与 CLAUDE.md 两个文件再动笔，所以另一个文件也不会写。修好那一行（或删掉残缺的标记）之后重新运行即可。
 
-### 离线到什么程度？
+## 为什么 Command Spell 的原则默认全部关闭？
 
-开发模式装一个进程级网络守卫，遥测为零。隐私门扫描每一个被跟踪的字节、所有可达的 git 历史、以及发行归档，查找个人标识与机器路径。
+原则改变的是 Agent 在这个项目里的工作方式，是否采用由项目自己决定。在 Atelier 的规则页逐条打开（命令是 `rule-enable --id <规则 id>`，以 `EINZBERN_SURFACE=atelier` 运行），`rule-list` 查看每条的状态。
 
-守卫覆盖的是跑 P1 项目命令的那个进程，不是你 Agent 自己的 shell。
+## 引擎升级带来了原则的新版本，我的 AGENTS.md 会自动更新吗？
 
-### 我可以只用它的一部分吗？
+不会。引擎升级不写任何文件。`rule-list` 会把这条原则标为 `update-available`，`agents-render` 也保持文件原样；在 Atelier 里重新启用它（`rule-enable --id <规则 id>`）才会换成新版本的正文。
 
-可以。CLI 是唯一的传输面，137 个动词都能单独用。宿主适配器默认惰性，不激活就完全不参与。
+## 原则写成中文还是英文？
 
-### 为什么状态不能从 `planned` 直接到 `active`？
+按项目的 `artifact.language`：`zh-CN` 写中文，其他取值或未设置时写英文。改了这个设置之后运行一次 `agents-render`，已启用原则的段就换成对应的语言。
 
-已存在的记录走 `planned → ready → active → done`，跳步返回 `INVALID_TRANSITION`。想让新记录一出生就在进行中，`work-create --status` 直接设定出生状态即可——这不是绕过，是同一套规则的另一半。
+## 为什么 settings-set、variable-set、rule-enable 或 gates-config-set 报 MODEL_WRITE_REFUSED？
 
-### 门跑一次要多久？
+项目配置由人在 Atelier 里改：设置、变量、Command Spell 原则的启停和门声明都是。环境变量 `EINZBERN_SURFACE` 不为 `atelier` 时，`settings-set`、`settings-remove`、`variable-set`、`variable-remove`、`rule-enable`、`rule-disable`、`gates-config-set` 与 `gates-config-remove` 一律拒绝，补救提示是 `change it in Atelier`，库里不追加任何事件。在 Atelier 里改，或以 `EINZBERN_SURFACE=atelier` 运行同一条命令，写入照常进行。这是约定，不是身份保证：CLI 分辨不了是谁在运行它，这道软屏障挡的是模型在工作途中顺手改配置，不是蓄意绕过。读取从不拒绝。
 
-顺序跑完九组约 31 分钟。利用包含关系只跑四条顶层门约 17 到 20 分钟。
+## 变量里能放 API 密钥吗？
 
-同一份提交在同一台机器上的多次实测，最快 490 秒、最慢 653 秒，极差 163 秒——**单次墙钟不足以判断性能变化**，比较要用同一轮进程内的逐段计时。
+不能。AGENTS.md 会随项目提交，形如凭据的值或说明在写入时就被拒绝（`VARIABLE_SECRET_SHAPED`），库里不留记录。密钥放在宿主或系统自己的密钥存储里。
 
-### 为什么文档说的和 `commands` 输出的不一样？
+## Story 转为完成时报 WORK_DONE_GATES_NOT_RUN，该怎么办？
 
-以 `commands` 为准。文档可能落后于代码，命令目录是引擎实际强制的东西。
+项目有启用的必需门以精确 work id 覆盖这张 Story，但本设备还没有在当前这棵树与当前这组门声明上为它跑过这些门。先运行 `gates-run --base <提交> --work-id <Story id> --at <时刻>`：非 release 运行必须给 `--base`，发布时改用 `--release true`；`--work-id` 把这次运行绑定到这张 Story，没有绑定的运行不能证明覆盖。全部必需门为绿之后再转换。之后又改了文件、门声明或目标 Story，要重新跑。细节见「门」页。
 
-### 我改了 push-gate 的源码，测试红了，但我什么行为都没改。
+## gates-run 的结果存在哪里？
 
-阶段计时证据绑定源码摘要，源码改了而证据没重新生成，会被判为陈旧。重跑一次 push-gate 刷新证据即可。零行为变化的编辑（比如加一行注释）不应该让判据变红——如果它红了，那是判据本身的缺陷，开单。
+设备目录的 `cache/<库 id>/gate-runs/` 下，每次运行一个 JSON 文件，连同运行时那棵树的摘要。它属于本设备，不随库同步。
 
-### 我在两个地方跑同一条命令，一个说动词不存在，一个正常。
+## 一次已经提交的改动，gates-plan 为什么什么都没选？
 
-先确认你跑的是哪一份引擎副本。仓库工作树里的那份和已安装的那份是两个东西，经常处在不同版本。「这个动词存不存在」是关于你实际调用的那一份的问题，要对**那一份**问 `commands`。
+非 release 计划必须给有效的 Git 提交 `--base`，不会隐式使用 `HEAD`，不给就报 `GATES_BASE_REQUIRED`。已经提交的改动相对 `HEAD` 没有差别，所以 `--base HEAD` 选不中按路径 glob 覆盖的门；用 `--base` 指向这次改动的分叉点，例如 `--base main`。以精确 work id 覆盖的门另由 `--work-id` 选中，与改动无关。
 
-### 发布是自动的吗？
+## 钩子看起来没反应，怎么知道它有没有运行？
 
-不是。推送、打标签、部署、发版、对外发布都是各自独立的关卡，从不由本地测试推导。见 [信任链与发版](Trust-and-Releases)。
+钩子只在本设备注册表登记过的项目里回答提示，其他地方照常以退出码 0 结束、什么也不输出，所以「没反应」和「没运行」看起来一样。如果提示所在的目录属于已知容器（库、旧布局工作区或旧平台容器），而注册表没有覆盖它，启动器会在设备目录的 `log/hook.ndjson` 追加一行（设备目录缺省是家目录下的 `.einzbern/`，`EINZBERN_HOME` 可以改）。每行一个 JSON 对象，`reasonCode` 说明原因：`HOOK_REGISTRY_ABSENT` 是本设备没有注册表，还没装好；`HOOK_PROJECT_UNREGISTERED` 是目录在旧布局里、没有登记的项目，按迁移办；`HOOK_LIBRARY_UNREGISTERED` 是目录里的库没有登记，按恢复办。这个文件只在提示一直落在这类地方时增长，删掉不丢任何东西。没有新行，说明目录不在已知容器里，或者钩子根本没有运行，这时看 `doctor` 的 `hooks-present`；平台容器上的 `platform-doctor` 还会把「钩子指向的脚本不存在」（`PLATFORM_HOOK_TARGET_UNAVAILABLE`）与「启动器在、但设备上没有装好引擎」（`PLATFORM_HOOK_ENGINE_NOT_INSTALLED`）分开报，家目录下用户级的 `.claude/settings.json` 与 `.codex/hooks.json` 也在它检查的范围内。
+
+## Wiki 怎么更新？
+
+Wiki 的每一页都在引擎仓库的 `docs/wiki/` 里编辑，不在网页上改。`scripts/push-wiki.mjs --wiki-dir <Wiki 仓库的本地工作树>` 把 `docs/wiki/` 同步进那个工作树并在本地提交，然后列出将要推送的提交；这是缺省的演练，不会推送。确认无误后加 `--execute push` 才真正推送。
+
+### Does involving a project authorize writes there?
+
+No. `work-project-context` resolves configuration and reports conflicts. Check
+authorization and writable roots independently for each target. An unresolved
+reference remains unresolved; it is never an empty success or a fallback to
+Cross Project's settings.
