@@ -1,8 +1,8 @@
 # Einzbern 2.0.0 发行说明：召回与钩子
 
-[发行说明](Release-Notes.md) › [Einzbern 2.0.0](Release-Notes-2.0.0.md) › 模块 4/13：召回与钩子
+[发行说明](Release-Notes) › [Einzbern 2.0.0](Release-Notes-2.0.0) › 模块 4/13：召回与钩子
 
-上一模块：[工作记录、纪要与决策](Release-Notes-2.0.0-Work-Records-and-Minutes.md) · 下一模块：[知识](Release-Notes-2.0.0-Knowledge.md)
+上一模块：[工作记录、纪要与决策](Release-Notes-2.0.0-Work-Records-and-Minutes) · 下一模块：[知识](Release-Notes-2.0.0-Knowledge)
 
 ## Recall answers by intent, and only on a strong hit
 
@@ -97,4 +97,4 @@ hook that answers nothing from one that never ran.
 
 ---
 
-[返回模块目录](Release-Notes-2.0.0.md) · 上一模块：[工作记录、纪要与决策](Release-Notes-2.0.0-Work-Records-and-Minutes.md) · 下一模块：[知识](Release-Notes-2.0.0-Knowledge.md)
+[返回模块目录](Release-Notes-2.0.0) · 上一模块：[工作记录、纪要与决策](Release-Notes-2.0.0-Work-Records-and-Minutes) · 下一模块：[知识](Release-Notes-2.0.0-Knowledge)

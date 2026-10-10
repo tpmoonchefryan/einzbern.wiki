@@ -1,8 +1,8 @@
 # Einzbern 2.0.0 发行说明：工作记录、纪要与决策
 
-[发行说明](Release-Notes.md) › [Einzbern 2.0.0](Release-Notes-2.0.0.md) › 模块 3/13：工作记录、纪要与决策
+[发行说明](Release-Notes) › [Einzbern 2.0.0](Release-Notes-2.0.0) › 模块 3/13：工作记录、纪要与决策
 
-上一模块：[库与设备](Release-Notes-2.0.0-Libraries-and-Devices.md) · 下一模块：[召回与钩子](Release-Notes-2.0.0-Recall-and-the-Hook.md)
+上一模块：[库与设备](Release-Notes-2.0.0-Libraries-and-Devices) · 下一模块：[召回与钩子](Release-Notes-2.0.0-Recall-and-the-Hook)
 
 ## An Incident is a Story now
 
@@ -116,4 +116,4 @@ and every read of a library with no obsolete decision, answers exactly as before
 
 ---
 
-[返回模块目录](Release-Notes-2.0.0.md) · 上一模块：[库与设备](Release-Notes-2.0.0-Libraries-and-Devices.md) · 下一模块：[召回与钩子](Release-Notes-2.0.0-Recall-and-the-Hook.md)
+[返回模块目录](Release-Notes-2.0.0) · 上一模块：[库与设备](Release-Notes-2.0.0-Libraries-and-Devices) · 下一模块：[召回与钩子](Release-Notes-2.0.0-Recall-and-the-Hook)

@@ -1,8 +1,8 @@
 # Einzbern 2.0.0 发行说明：设置、变量与模型档位
 
-[发行说明](Release-Notes.md) › [Einzbern 2.0.0](Release-Notes-2.0.0.md) › 模块 7/13：设置、变量与模型档位
+[发行说明](Release-Notes) › [Einzbern 2.0.0](Release-Notes-2.0.0) › 模块 7/13：设置、变量与模型档位
 
-上一模块：[受管段、Command Spell 与门](Release-Notes-2.0.0-Managed-Sections-Rules-and-Gates.md) · 下一模块：[跨项目协作](Release-Notes-2.0.0-Cross-Project.md)
+上一模块：[受管段、Command Spell 与门](Release-Notes-2.0.0-Managed-Sections-Rules-and-Gates) · 下一模块：[跨项目协作](Release-Notes-2.0.0-Cross-Project)
 
 ## Configuration has two layers
 
@@ -159,4 +159,4 @@ taken over and the reason codes are unchanged.
 
 ---
 
-[返回模块目录](Release-Notes-2.0.0.md) · 上一模块：[受管段、Command Spell 与门](Release-Notes-2.0.0-Managed-Sections-Rules-and-Gates.md) · 下一模块：[跨项目协作](Release-Notes-2.0.0-Cross-Project.md)
+[返回模块目录](Release-Notes-2.0.0) · 上一模块：[受管段、Command Spell 与门](Release-Notes-2.0.0-Managed-Sections-Rules-and-Gates) · 下一模块：[跨项目协作](Release-Notes-2.0.0-Cross-Project)

@@ -1,8 +1,8 @@
 # Einzbern 2.0.0 发行说明：受管段、Command Spell 与门
 
-[发行说明](Release-Notes.md) › [Einzbern 2.0.0](Release-Notes-2.0.0.md) › 模块 6/13：受管段、Command Spell 与门
+[发行说明](Release-Notes) › [Einzbern 2.0.0](Release-Notes-2.0.0) › 模块 6/13：受管段、Command Spell 与门
 
-上一模块：[知识](Release-Notes-2.0.0-Knowledge.md) · 下一模块：[设置、变量与模型档位](Release-Notes-2.0.0-Settings-Variables-and-Model-Tiers.md)
+上一模块：[知识](Release-Notes-2.0.0-Knowledge) · 下一模块：[设置、变量与模型档位](Release-Notes-2.0.0-Settings-Variables-and-Model-Tiers)
 
 ## The engine writes only its own sections of a project's AGENTS.md and CLAUDE.md
 
@@ -175,4 +175,4 @@ raised by one, and a section the user changed keeps its `user-modified`/`pending
 
 ---
 
-[返回模块目录](Release-Notes-2.0.0.md) · 上一模块：[知识](Release-Notes-2.0.0-Knowledge.md) · 下一模块：[设置、变量与模型档位](Release-Notes-2.0.0-Settings-Variables-and-Model-Tiers.md)
+[返回模块目录](Release-Notes-2.0.0) · 上一模块：[知识](Release-Notes-2.0.0-Knowledge) · 下一模块：[设置、变量与模型档位](Release-Notes-2.0.0-Settings-Variables-and-Model-Tiers)

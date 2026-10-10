@@ -1,8 +1,8 @@
 # Einzbern 2.0.0 发行说明：改名与精简
 
-[发行说明](Release-Notes.md) › [Einzbern 2.0.0](Release-Notes-2.0.0.md) › 模块 1/13：改名与精简
+[发行说明](Release-Notes) › [Einzbern 2.0.0](Release-Notes-2.0.0) › 模块 1/13：改名与精简
 
-下一模块：[库与设备](Release-Notes-2.0.0-Libraries-and-Devices.md)
+下一模块：[库与设备](Release-Notes-2.0.0-Libraries-and-Devices)
 
 ## Einzbern and Mana Orchestrate ship in lockstep at 2.0.0
 
@@ -82,4 +82,4 @@ panel are gone. Its writes carry workspace, time and actor only, and it no longe
 
 ---
 
-[返回模块目录](Release-Notes-2.0.0.md) · 下一模块：[库与设备](Release-Notes-2.0.0-Libraries-and-Devices.md)
+[返回模块目录](Release-Notes-2.0.0) · 下一模块：[库与设备](Release-Notes-2.0.0-Libraries-and-Devices)

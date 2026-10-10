@@ -1,8 +1,8 @@
 # Einzbern 2.0.0 发行说明：跨项目协作
 
-[发行说明](Release-Notes.md) › [Einzbern 2.0.0](Release-Notes-2.0.0.md) › 模块 8/13：跨项目协作
+[发行说明](Release-Notes) › [Einzbern 2.0.0](Release-Notes-2.0.0) › 模块 8/13：跨项目协作
 
-上一模块：[设置、变量与模型档位](Release-Notes-2.0.0-Settings-Variables-and-Model-Tiers.md) · 下一模块：[Atelier](Release-Notes-2.0.0-Atelier.md)
+上一模块：[设置、变量与模型档位](Release-Notes-2.0.0-Settings-Variables-and-Model-Tiers) · 下一模块：[Atelier](Release-Notes-2.0.0-Atelier)
 
 ## Work items record the projects they involve
 
@@ -86,4 +86,4 @@ two-tab portal test asks the portal server through the test harness instead of c
 
 ---
 
-[返回模块目录](Release-Notes-2.0.0.md) · 上一模块：[设置、变量与模型档位](Release-Notes-2.0.0-Settings-Variables-and-Model-Tiers.md) · 下一模块：[Atelier](Release-Notes-2.0.0-Atelier.md)
+[返回模块目录](Release-Notes-2.0.0) · 上一模块：[设置、变量与模型档位](Release-Notes-2.0.0-Settings-Variables-and-Model-Tiers) · 下一模块：[Atelier](Release-Notes-2.0.0-Atelier)

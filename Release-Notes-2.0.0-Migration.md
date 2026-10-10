@@ -1,8 +1,8 @@
 # Einzbern 2.0.0 发行说明：迁移
 
-[发行说明](Release-Notes.md) › [Einzbern 2.0.0](Release-Notes-2.0.0.md) › 模块 12/13：迁移
+[发行说明](Release-Notes) › [Einzbern 2.0.0](Release-Notes-2.0.0) › 模块 12/13：迁移
 
-上一模块：[Mana Orchestrate](Release-Notes-2.0.0-Mana-Orchestrate.md) · 下一模块：[发行与仓库工具](Release-Notes-2.0.0-Release-and-Repository-Tooling.md)
+上一模块：[Mana Orchestrate](Release-Notes-2.0.0-Mana-Orchestrate) · 下一模块：[发行与仓库工具](Release-Notes-2.0.0-Release-and-Repository-Tooling)
 
 ## `library-import-legacy` imports an old-layout workspace into a new library
 
@@ -283,4 +283,4 @@ knowledge unchanged, and the user crest is unaffected.
 
 ---
 
-[返回模块目录](Release-Notes-2.0.0.md) · 上一模块：[Mana Orchestrate](Release-Notes-2.0.0-Mana-Orchestrate.md) · 下一模块：[发行与仓库工具](Release-Notes-2.0.0-Release-and-Repository-Tooling.md)
+[返回模块目录](Release-Notes-2.0.0) · 上一模块：[Mana Orchestrate](Release-Notes-2.0.0-Mana-Orchestrate) · 下一模块：[发行与仓库工具](Release-Notes-2.0.0-Release-and-Repository-Tooling)

@@ -1,8 +1,8 @@
 # Einzbern 2.0.0 发行说明：库与设备
 
-[发行说明](Release-Notes.md) › [Einzbern 2.0.0](Release-Notes-2.0.0.md) › 模块 2/13：库与设备
+[发行说明](Release-Notes) › [Einzbern 2.0.0](Release-Notes-2.0.0) › 模块 2/13：库与设备
 
-上一模块：[改名与精简](Release-Notes-2.0.0-Renaming-and-Retirements.md) · 下一模块：[工作记录、纪要与决策](Release-Notes-2.0.0-Work-Records-and-Minutes.md)
+上一模块：[改名与精简](Release-Notes-2.0.0-Renaming-and-Retirements) · 下一模块：[工作记录、纪要与决策](Release-Notes-2.0.0-Work-Records-and-Minutes)
 
 ## The device directory
 
@@ -214,4 +214,4 @@ covered-byte changes. Old-layout compatibility remains read-only.
 
 ---
 
-[返回模块目录](Release-Notes-2.0.0.md) · 上一模块：[改名与精简](Release-Notes-2.0.0-Renaming-and-Retirements.md) · 下一模块：[工作记录、纪要与决策](Release-Notes-2.0.0-Work-Records-and-Minutes.md)
+[返回模块目录](Release-Notes-2.0.0) · 上一模块：[改名与精简](Release-Notes-2.0.0-Renaming-and-Retirements) · 下一模块：[工作记录、纪要与决策](Release-Notes-2.0.0-Work-Records-and-Minutes)

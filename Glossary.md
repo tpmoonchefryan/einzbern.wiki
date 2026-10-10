@@ -64,7 +64,7 @@
 
 ## Command Spell 四原则
 
-Command Spell 默认全部关闭，可按项目逐条启用。完整正文与启用方式见[受管段与 Command Spell](Managed-Sections-and-Command-Spell.md)。
+Command Spell 默认全部关闭，可按项目逐条启用。完整正文与启用方式见[受管段与 Command Spell](Managed-Sections-and-Command-Spell)。
 
 | id | 版本 | 名称 | 大意 |
 | --- | --- | --- | --- |

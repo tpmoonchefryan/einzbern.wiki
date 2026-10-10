@@ -1,8 +1,8 @@
 # Einzbern 2.0.0 发行说明：Atelier
 
-[发行说明](Release-Notes.md) › [Einzbern 2.0.0](Release-Notes-2.0.0.md) › 模块 9/13：Atelier
+[发行说明](Release-Notes) › [Einzbern 2.0.0](Release-Notes-2.0.0) › 模块 9/13：Atelier
 
-上一模块：[跨项目协作](Release-Notes-2.0.0-Cross-Project.md) · 下一模块：[安装与引擎版本](Release-Notes-2.0.0-Installation-and-Engine-Versions.md)
+上一模块：[跨项目协作](Release-Notes-2.0.0-Cross-Project) · 下一模块：[安装与引擎版本](Release-Notes-2.0.0-Installation-and-Engine-Versions)
 
 ## Atelier's gate page says what a cover is
 
@@ -66,4 +66,4 @@ Atelier does not use the bridge yet (post-MVP backlog item BL-04).
 
 ---
 
-[返回模块目录](Release-Notes-2.0.0.md) · 上一模块：[跨项目协作](Release-Notes-2.0.0-Cross-Project.md) · 下一模块：[安装与引擎版本](Release-Notes-2.0.0-Installation-and-Engine-Versions.md)
+[返回模块目录](Release-Notes-2.0.0) · 上一模块：[跨项目协作](Release-Notes-2.0.0-Cross-Project) · 下一模块：[安装与引擎版本](Release-Notes-2.0.0-Installation-and-Engine-Versions)

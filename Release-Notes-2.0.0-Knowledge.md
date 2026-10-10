@@ -1,8 +1,8 @@
 # Einzbern 2.0.0 发行说明：知识
 
-[发行说明](Release-Notes.md) › [Einzbern 2.0.0](Release-Notes-2.0.0.md) › 模块 5/13：知识
+[发行说明](Release-Notes) › [Einzbern 2.0.0](Release-Notes-2.0.0) › 模块 5/13：知识
 
-上一模块：[召回与钩子](Release-Notes-2.0.0-Recall-and-the-Hook.md) · 下一模块：[受管段、Command Spell 与门](Release-Notes-2.0.0-Managed-Sections-Rules-and-Gates.md)
+上一模块：[召回与钩子](Release-Notes-2.0.0-Recall-and-the-Hook) · 下一模块：[受管段、Command Spell 与门](Release-Notes-2.0.0-Managed-Sections-Rules-and-Gates)
 
 ## The knowledge store in a library is `crest/`
 
@@ -281,4 +281,4 @@ old-layout workspace's read-only store are not touched, and no verb is added.
 
 ---
 
-[返回模块目录](Release-Notes-2.0.0.md) · 上一模块：[召回与钩子](Release-Notes-2.0.0-Recall-and-the-Hook.md) · 下一模块：[受管段、Command Spell 与门](Release-Notes-2.0.0-Managed-Sections-Rules-and-Gates.md)
+[返回模块目录](Release-Notes-2.0.0) · 上一模块：[召回与钩子](Release-Notes-2.0.0-Recall-and-the-Hook) · 下一模块：[受管段、Command Spell 与门](Release-Notes-2.0.0-Managed-Sections-Rules-and-Gates)

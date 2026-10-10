@@ -1,8 +1,8 @@
 # Einzbern 2.0.0 发行说明：安装与引擎版本
 
-[发行说明](Release-Notes.md) › [Einzbern 2.0.0](Release-Notes-2.0.0.md) › 模块 10/13：安装与引擎版本
+[发行说明](Release-Notes) › [Einzbern 2.0.0](Release-Notes-2.0.0) › 模块 10/13：安装与引擎版本
 
-上一模块：[Atelier](Release-Notes-2.0.0-Atelier.md) · 下一模块：[Mana Orchestrate](Release-Notes-2.0.0-Mana-Orchestrate.md)
+上一模块：[Atelier](Release-Notes-2.0.0-Atelier) · 下一模块：[Mana Orchestrate](Release-Notes-2.0.0-Mana-Orchestrate)
 
 ## A library this engine may not open is refused when it is opened
 
@@ -138,4 +138,4 @@ exists (`hostFileTrackedByGit`, exported by its module and not by core's index).
 
 ---
 
-[返回模块目录](Release-Notes-2.0.0.md) · 上一模块：[Atelier](Release-Notes-2.0.0-Atelier.md) · 下一模块：[Mana Orchestrate](Release-Notes-2.0.0-Mana-Orchestrate.md)
+[返回模块目录](Release-Notes-2.0.0) · 上一模块：[Atelier](Release-Notes-2.0.0-Atelier) · 下一模块：[Mana Orchestrate](Release-Notes-2.0.0-Mana-Orchestrate)

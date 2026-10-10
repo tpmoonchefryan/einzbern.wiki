@@ -1,8 +1,8 @@
 # Einzbern 2.0.0 发行说明：发行与仓库工具
 
-[发行说明](Release-Notes.md) › [Einzbern 2.0.0](Release-Notes-2.0.0.md) › 模块 13/13：发行与仓库工具
+[发行说明](Release-Notes) › [Einzbern 2.0.0](Release-Notes-2.0.0) › 模块 13/13：发行与仓库工具
 
-上一模块：[迁移](Release-Notes-2.0.0-Migration.md)
+上一模块：[迁移](Release-Notes-2.0.0-Migration)
 
 ## The repository's `test` task waits out a process group whose members are still exiting
 
@@ -99,4 +99,4 @@ Actual release preparation and publishing retain their separate authorization st
 
 ---
 
-[返回模块目录](Release-Notes-2.0.0.md) · 上一模块：[迁移](Release-Notes-2.0.0-Migration.md)
+[返回模块目录](Release-Notes-2.0.0) · 上一模块：[迁移](Release-Notes-2.0.0-Migration)
