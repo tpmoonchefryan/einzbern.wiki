@@ -15,7 +15,7 @@ node ~/.einzbern/engine/<版本>/atelier/portal.mjs [--library <库>] [--port <�
 - 选库：`--library` 写库的路径、库 id 或该库已登记项目的路径，只认本设备注册表里登记过的库。不给 `--library` 时读环境变量 `TCRN_PORTAL_LIBRARY`；两者都没有时，依次取启动目录经 `library-resolve` 找到的库、本机设置 `portal.defaultPartition` 指向的已登记库、注册表里的第一项。启动后可以在库切换器里换库。
 - 端口：`--port` 指定；不给时读环境变量 `TCRN_PORTAL_PORT`，再没有就用本机设置 `portal.port`（设置页「Atelier 门户」组，重启 Atelier 后生效），仍没有就是 `4319`。
 - 只监听 `127.0.0.1`，只能在本机打开；请求的主机名只认 `127.0.0.1` 和 `localhost`，其他主机名以 `PORTAL_HOST_REJECTED` 拒绝。
-- 写入者：Atelier 的每次写入都经引擎 CLI，以 `--actor` 带上环境变量 `TCRN_PORTAL_ACTOR` 的值；没设时是 `agent:portal`，看不出是谁操作的，所以宜在启动时设成实际操作者，例如 `TCRN_PORTAL_ACTOR=<操作者> node ~/.einzbern/engine/<版本>/atelier/portal.mjs`。这个值只说明经哪个入口写入，不证明身份。未启用署名的库（链上没有 `attestation.actor.enabled`）不记写入者，事件里不会留下这个值，见[从 TCRN Workflow 迁移](Migrating-from-TCRN-Workflow)。
+- 写入者：Atelier 的每次写入都经引擎 CLI，以 `--actor` 带上环境变量 `TCRN_PORTAL_ACTOR` 的值。这个变量必须设置，没有默认值：没设或为空时 Atelier 拒绝启动，在标准错误打印一行 `reasonCode` 为 `PORTAL_ACTOR_REQUIRED` 的 JSON 并以退出码 2 结束。启动时设成实际操作者，例如 `TCRN_PORTAL_ACTOR=<操作者> node ~/.einzbern/engine/<版本>/atelier/portal.mjs`；生成的启动器不写死这个值，从启动它的环境里取，没设时同样拒绝。这个值只说明经哪个入口写入，不证明身份。Atelier 写配置时带 `EINZBERN_SURFACE=atelier`，门、原则、设置与变量的写入事件因此另记 `surface: atelier`。未启用署名的库（链上没有 `attestation.actor.enabled`）不记写入者，事件里不会留下这个值，见[从 TCRN Workflow 迁移](Migrating-from-TCRN-Workflow)。
 - 页面令牌：Atelier 每次启动随机生成一个令牌，写进它发给浏览器的页面。页面发往 Atelier 接口的请求都在请求头 `x-portal-token` 里带上它，缺少或不符时以 `PORTAL_TOKEN_REQUIRED` 拒绝；所以 Atelier 重启后，已打开的页面要重新载入。通过令牌检查的回答都带 `x-portal-served-target`，写明它服务的是哪个库和配置目标；除切换库、切换配置作用域和本机设置外，写请求另在 `x-configuration-target` 里写明它针对的目标，选择已变时以 `PORTAL_CONFIGURATION_TARGET_CHANGED` 拒绝（见下文「切换知识库」）。
 
 启动成功时，Atelier 在标准输出打印一行 JSON，`reasonCode` 为 `PORTAL_LISTENING`：`url` 是在浏览器里打开的地址 `http://127.0.0.1:<端口>/`，另有打开的库（`library`、`workspace`）、选库依据（`selectedBy`：`argument`、`working-directory`、`machine-default` 或 `first-registered`）、已登记的库数（`libraries`）、AGENTS.md 所在的项目目录（`proseRoot`）、写入者（`actor`）和所用的 CLI（`cli`）。选库与注册表类的启动失败时，在标准错误打印一行 `ok` 为 `false` 的 JSON 并以退出码 2 结束，例如注册表里没有库（`PORTAL_LIBRARY_REGISTRY_EMPTY`，先用 `library-register` 登记），或 `--library` 不是已登记的库（`PORTAL_LIBRARY_UNKNOWN`）。端口已被占用时，Node 直接报 `EADDRINUSE`，退出码 1。
@@ -78,7 +78,7 @@ Atelier 在前台运行，没有停止命令：在启动它的终端按 Ctrl-C�
 
 ## 门
 
-门记录由命令 argv、项目内根目录、覆盖（路径 glob 或精确 work id）、是否必需、是否启用以及是否仅发布时运行组成，另可带一个顺序。门表分三列：顺序、门与覆盖。每道门的启用、必需与仅发布时运行三个开关，同命令、根目录和保存、移除操作一起放在「门」一列；覆盖一列能完整显示一个 work id。门表、两张模型表与变量表在 1024 像素宽时也不需横向滚动，每一列和每行的操作都在表内；窄宽下放不下的字段值在输入框内滚动显示。门表第一列「顺序」的用途写在页头：它决定门的计划、运行与显示顺序，有顺序的门排在前面，从小到大，其余按名称。保存经 `gates-config-set --order` 写入；顺序留空时保留已记的顺序。顺序不进入门声明摘要，只改顺序不会让已有的运行记录失效。计划门时，引擎按各根目录相对 `--base` 的 Git 变更与覆盖中的路径 glob 求交，覆盖中与 `--work-id` 相同的 work id 也选中那道门；发布计划会列出所有启用的门。运行会收集所有结果。Story 须有启用的必需门以精确 work id 覆盖它才能完成：没有这样的门时拒绝完成，项目一道门都没声明时同样拒绝（`WORK_DONE_GATES_NOT_COVERED`，MIN-235 D8）；路径 glob 只选择和运行门，不能证明 Story 覆盖。有这样的门时，当前树与当前门声明下还没有绑定该 Story 的运行记录会拒绝完成，必需门失败也会拒绝完成。
+门记录由命令 argv、项目内根目录、覆盖（路径 glob 或精确 work id）、是否必需、是否启用以及是否仅发布时运行组成，另可带一个顺序。门表分三列：顺序、门与覆盖。每道门的启用、必需与仅发布时运行三个开关，同命令、根目录和保存、移除操作一起放在「门」一列；覆盖一列能完整显示一个 work id。门表、两张模型表与变量表在 1024 像素宽时也不需横向滚动，每一列和每行的操作都在表内；窄宽下放不下的字段值在输入框内滚动显示。门表第一列「顺序」的用途写在页头：它决定门的计划、运行与显示顺序，有顺序的门排在前面，从小到大，其余按名称。保存经 `gates-config-set --order` 写入；顺序留空时保留已记的顺序。顺序不进入门声明摘要，只改顺序不会让已有的运行记录失效。计划门时，引擎按各根目录相对 `--base` 的 Git 变更与覆盖中的路径 glob 求交；带 `--work-id` 时，适用于这些 Story 的门也被选中：全部启用的必需门、Story 或其祖先 `gates` 字段点名的门，以及覆盖中写了 Story 或其祖先 work id 的门；发布计划会列出所有启用的门。运行会收集所有结果。Story 完成之前，适用于它的每一道门都须在当前树与当前门声明下、以带它的 `--work-id` 运行并为绿，覆盖不必列出 Story（TCRN-CROSS-STORY-525，MIN-256）：项目没有启用的门，或没有一道门适用于这张 Story 时不拦；没有绑定该 Story 的运行记录报 `WORK_DONE_GATES_NOT_RUN`，适用门缺结果报 `WORK_DONE_GATES_NOT_COVERED`，适用门失败报 `WORK_DONE_GATES_RED`。路径 glob 只选择和运行门，不把门绑定到 Story。
 
 ## 切换知识库
 
@@ -114,3 +114,9 @@ action. Saving reads the work list again through the work view's own read, so a
 library left in the meantime is not shown. Switching while a target write is in
 flight is refused, and stale form revisions require reloading. Coordination
 chains do not expose development settings.
+
+## 工单租约
+
+工作视图的工单树里，持有租约的工单在自己那一行（Initiative 与 Epic 在分组标题上）显示持有者与到期时刻，取自 `work-list` 每条的 `lease`（TCRN-CROSS-STORY-528，MIN-256）。是否仍在租期内按读取时的本机时钟判断，已到期的租约写明已到期。下级工单的行不重复显示上级的租约，但同样受它约束。
+
+旁边的「释放租约」按钮在 Atelier 里强制释放这张工单的租约：门户以 `TCRN_PORTAL_ACTOR` 为行动者运行 `work-release --force true`（`--force` 只在 `EINZBERN_SURFACE=atelier` 下可用），回执照常显示，工单树随即重新读取，`work-show` 的 `lease` 变为 `null`。Atelier 自己的写入同样受他人租约约束：要改他人租用的工单，先在这里释放。约束一张工单的若是上级的租约，到上级那一行释放。
