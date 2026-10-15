@@ -62,6 +62,8 @@
 
 写卡前，卡片与工单正文和有效决策比对，重复即拒写（`KNOWLEDGE_ALREADY_RECORDED`），内容应写进工单或纪要。新纪要的决策与某条有效决策主题相近而未声明取代、撤回或并存（`--coexists`）时拒写（`MINUTES_POSSIBLE_CONFLICT`），并点名候选。工单 decided-by 或卡片关联的决策已过时，`work-show` 与召回提示已被哪条取代。完整规则见 `specs/minutes-v1.md`。
 
+知识卡与纪要的冲突守卫按 INIT 族分流（TCRN-CROSS-STORY-531、TCRN-CROSS-STORY-539）：族是工单父链顶端的 Initiative。卡的族取自来源引用与关联工单（`--work-ids`）：工单 id、纪要 id（取该纪要关联的工单）、本库工单的外部键（整串相等、区分大小写，如 `TCRN-CROSS-STORY-529`）；文件路径、URL 与本库没有的外部键不给族。纪要的族取自它关联的工单。与其他族的卡或决策相近时照常写入，回执的 `warnings` 给出 `KNOWLEDGE_POSSIBLE_CONFLICT` 或 `MINUTES_POSSIBLE_CONFLICT`；同族、或任一方族不明时照旧拒写。读侧同样分流：`knowledge-list` 的 `unresolvedConflicts` 不列两张卡族都可知且不相交的一对，默认选择、召回与 checkpoint 也不因这一对扣下卡；`work-transition` 转 done、`work-batch` 的 done 与 `minutes-record` 回执的知识提示行只列与目标同族或族不明的卡，行末与 `filteredByFamily` 给出按族滤掉的张数，目标没有族时为 0。完整规则见 `packages/core/spec/knowledge-core-v1.md`。
+
 ## 工单租约
 
 租约是一个行动者对一张工单的占用（TCRN-CROSS-STORY-528，MIN-256），记在库的 `lease` 配置记录里：键是工单 id，作用域是工单所属的项目，值是持有者 `holder`、申领时刻 `claimedAt` 与到期时刻 `expiresAt`。租约随库同步，不写进 `config/project.json`。
@@ -70,10 +72,10 @@
 | --- | --- | --- |
 | 申领 | `work-claim --id <工单> --actor <行动者> --at <时刻>`，可加 `--ttl <n>m` 或 `--ttl <n>h` | 默认 2h，可设 1m 至 24h；持有者再次申领即续期。他人在这张工单、它的上级或下级持有未到期的租约时，申领回 `WORK_LEASED`。 |
 | 受约束的写入 | `work-transition`、`work-annotate`，以及 `work-batch` 里的这两类成员 | 他人的租约未到期时，对这张工单及其下级的写入回 `WORK_LEASED`，并给出 `holder`、`expiresAt` 与租约所在的 `leasedWorkId`；不带 `--actor` 的写入按他人处理；批量写入整批不写。`work-create`、`work-delete` 不受约束；`work-delete` 在同一次写入里一并移除这张工单自己的租约，租约不会比工单活得更久。 |
-| 释放 | `work-release --id <工单> --actor <行动者> --at <时刻>` | 持有者随时可以释放；已到期的租约不再约束任何人，谁都可以释放；他人的租约未到期时只能在 Atelier 强制释放（`--force true` 只在 `EINZBERN_SURFACE=atelier` 下可用，否则 `MODEL_WRITE_REFUSED`）。Atelier 自己的写入也受租约约束，要先强制释放。 |
+| 释放 | `work-release --id <工单> --actor <行动者> --at <时刻>` | 持有者随时可以释放；已到期的租约不再约束任何人，谁都可以释放；他人的租约未到期时要强制释放（`--force true`）：在 Atelier 里做，或由模型引用点名这张工单（工单 id 或完整外部键）的 Owner 决定运行，加 `--decided-in minutes:<id>#D<n>`（TCRN-CROSS-STORY-541）；两者都不是时报 `MODEL_WRITE_REFUSED`。Atelier 自己的写入也受租约约束，要先强制释放。 |
 | 显示 | `work-show` 的 `lease`、`work-list` 每条的 `lease`、Atelier 工单页 | 工单自己的租约，没有时为 `null`。`active` 按读取时的本机时钟计算，只供阅读；写入是否受约束按写入自己的 `--at` 判断，引擎不读时钟。 |
 
-## Command Spell 四原则
+## Command Spell 内置原则
 
 Command Spell 默认全部关闭，可按项目逐条启用。完整正文与启用方式见[受管段与 Command Spell](Managed-Sections-and-Command-Spell)。
 
@@ -81,8 +83,11 @@ Command Spell 默认全部关闭，可按项目逐条启用。完整正文与启
 | --- | --- | --- | --- |
 | `autonomy` | 1 | 自主运行原则 | 可逆且在请求范围内的工作直接完成；只有破坏性动作或范围变化才停下来确认。 |
 | `batch` | 3 | 批量处理原则 | 一批工作按依赖分包；见红先记录，集中在批末处置，并在全部完成后汇报；「一次」按轮计，轮间不等答复、不换会话、不汇报；知识按轮采集，判断产出 lessons.json，主线程逐条落卡并读回；小轮的验收与判断由一个主力档代理合并完成；证据按摘录读。 |
-| `unattended-commands` | 1 | 无人值守指令原则 | 用不会弹权限确认的命令；删除改为移到暂存目录，命令从不切换目录。 |
+| `unattended-commands` | 2 | 无人值守指令原则 | 用不会弹权限确认的命令；删除改为移到暂存目录，经 Owner 授权后用技能自带的 trash-empty 工具清空点名的 trash 目录，命令从不切换目录。 |
 | `silent-reporting` | 1 | 静默汇报原则 | 工作期间不发进度汇报；全部完成或剩余工作都阻塞时再汇报；一轮做完、下一轮开始之间同样不汇报。 |
+| `design-authority` | 1 | 设计权威与一致性原则 | 先按系统变量 `design.authority` 确定设计权威、查已有组件与规范；组件与设计规范的改动先进权威并发布通过，应用再经正式契约接入，组件家族保持一致。 |
+| `residue-cleanup` | 1 | 无效残余收尾原则 | 清理是既有任务和批次的收尾义务：创建者负责、主代理接续，按用途判定残余，证据与可重建副本分开，限定清理边界，清理后核验实际结果并合并一次汇报。 |
+| `goal-writing` | 1 | 目标书写契约 | goal 只写可验证的工作终态，不写授权或同意；每条 goal 都带「阻塞于只有 Owner 能做的决定，且阻点已经说明」的退出分支；遇到言语行为条件时解释一次，之后最简回复并点明唯一出口。 |
 
 批量处理原则 v3 保留 v2 六条原则，并追加代理通信与等待：普通进度与可延后问题按完整包交付；宿主已通知完成时不重复发送。安全、硬阻塞及会阻塞其他代理的依赖或冲突可立即协调。主代理直接处理需要决策或行动的信息，不纯确认或催问普通进度；等待使用宿主通知及阻塞等待，无新状态时延长间隔，遵守等待上限、用户中断并继续独立工作。Owner 在同一版本内追加第 7 条：「一次」按轮计，一轮内拆分、每包实施、集成、名册、验收、判断各做一遍，不逐红重复；一轮做完，判断列出的问题清单与排队项就是下一轮的输入，直到 goal 写明的终态达成，或剩余工作全部阻塞于只有 Owner 能做的决定；轮与轮之间不等 Owner 答复、不换会话、不汇报。Owner 第五轮在同一版本内再追加第 8 条：知识采集按轮，每轮的单名判断代理在判断报告旁产出 lessons.json（每条含 subject、summary、snippet、body、tags 与来源证据路径，只写本轮新确立的事实与教训，不超过 5 条），主线程在同一轮的链写里用 knowledge-capture 逐条落卡并读回，卡被预算拒绝就记阻塞、迁移后补写，不依赖 Stop 钩子的标记行采集。Owner 在同一版本内又于第 6 条末尾补入小轮合并，并追加第 9 条：本轮实施包不超过 2 个或验收只有一片时，验收与判断由一个主力档代理一次完成，仍按原格式写验收、判断与 lessons 三份文件，并顺带写出下一轮的拆分文件，不另派拆分代理；验收两片以上的轮维持验收分片并行、判断单独、拆分单独；没有实施包、只有链写或文档动作的轮，不派拆分与验收代理，主线程完成动作后派一个主力档代理读回并判断。第 9 条证据按摘录读：治理代理与主线程只读派工指明的摘录文件、节号或行号范围，不整读拆分、计划、判断、台账与 routing 文件；工具输出先写进文件再按需读入，每次不超过 200 行；超过 32 KB 的文件不整读，宿主的读取守卫会拒绝并给出改法。
 
