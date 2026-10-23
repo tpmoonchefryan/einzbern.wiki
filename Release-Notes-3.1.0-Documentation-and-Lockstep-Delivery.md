@@ -12,7 +12,7 @@ Previous: [Compatibility and upgrades](Release-Notes-3.1.0-Compatibility-and-Upg
   file; the helper release links to that archive. Full notes remain available by
   functional module in the Wiki.
 
-See the [shared-library contract](https://github.com/tpmoonchefryan/einzbern/blob/v3.1.0/specs/shared-library-v1.md) for layout,
+See the [shared-library contract](../../specs/shared-library-v1.md) for layout,
 provenance and migration boundaries.
 
 ---

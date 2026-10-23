@@ -15,7 +15,7 @@ Previous: [Next public release: 3.0.0 preparation](Release-Notes-3.0.0-Release-S
   bindings, not absolute device paths. Historical path events are not rewritten.
   Variable export and managed projection refresh are explicit and target-owned.
 
-See [the 3.0.0 migration preparation](https://github.com/tpmoonchefryan/einzbern/blob/v3.0.0/docs/releases/3.0.0-migration.md) for the
+See [the 3.0.0 migration preparation](../releases/3.0.0-migration.md) for the
 one-time configuration boundary, routine dispatch limitations and rollback cautions.
 
 ---
