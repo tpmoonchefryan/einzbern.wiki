@@ -17,6 +17,7 @@
 ## 发行说明
 
 - [各版本发行说明](Release-Notes)
+- [Einzbern 3.3.1](Release-Notes-3.3.1)
 - [Einzbern 3.3.0](Release-Notes-3.3.0)
 - [Einzbern 3.2.0](Release-Notes-3.2.0)
 - [Einzbern 2.2.1](Release-Notes-2.2.1)
