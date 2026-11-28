@@ -6,7 +6,7 @@ Einzbern and Mana Orchestrate ship in lockstep at 5.9.0.
 | --- | --- |
 | Codex implementation workflow | [Codex implementation workflow](Release-Notes-5.9.0-Codex-implementation-workflow) |
 | Devin host | [Devin host](Release-Notes-5.9.0-Devin-host) |
-| Managed AGENTS.md | [Managed AGENTS.md](Release-Notes-5.9.0-Managed-AGENTS.md.md) |
+| Managed AGENTS.md | [Managed AGENTS.md](Release-Notes-5.9.0-Managed-AGENTS.md) |
 
 The complete notes are retained in `docs/releases/5.9.0.md` at tag `v5.9.0`.
 
