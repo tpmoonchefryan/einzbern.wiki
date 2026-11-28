@@ -346,6 +346,7 @@
 | `--workspace` | 可选 | `string` |  |
 | `--host` | 必填 | `string` |  |
 | `--policy` | 必填 | `json` |  |
+| `--expected-store-revision` | 可选 | `integer` |  |
 | `--at` | 必填 | `instant` |  |
 | `--actor` | 必填 | `string` |  |
 | `--decided-in` | 必填 | `string` | `minutes:<id>#D<n>` |
@@ -381,6 +382,8 @@
 | `--workspace` | 可选 | `string` |
 | `--limit` | 可选 | `integer` |
 | `--offset` | 可选 | `integer` |
+| `--search` | 可选 | `string` |
+| `--newest-first` | 可选 | `boolean` |
 
 ## `execution-antigravity-evidence`
 
@@ -444,6 +447,60 @@
 | --- | --- | --- | --- |
 | `--from-file` | 必填 | `string` | `Observed free slots, frozen candidate inputs and package write sets.` |
 
+## `execution-codex-batch-adopt`
+
+- 可用范围：`cli`。
+- 是否写入：是。
+
+| 旗标 | 必填 | 取值类型 |
+| --- | --- | --- |
+| `--workspace` | 必填 | `string` |
+| `--from-file` | 必填 | `string` |
+| `--timing` | 可选 | `string` |
+
+## `execution-codex-batch-arm`
+
+- 可用范围：`cli`。
+- 是否写入：是。
+
+| 旗标 | 必填 | 取值类型 |
+| --- | --- | --- |
+| `--workspace` | 必填 | `string` |
+| `--initiative` | 必填 | `string` |
+| `--coordinator` | 必填 | `string` |
+| `--decided-in` | 必填 | `string` |
+| `--existing` | 可选 | `string` |
+
+## `execution-codex-batch-observe`
+
+- 可用范围：`cli`。
+- 是否写入：是。
+
+无旗标。
+
+## `execution-codex-batch-prepare`
+
+- 可用范围：`cli`。
+- 是否写入：是。
+
+| 旗标 | 必填 | 取值类型 |
+| --- | --- | --- |
+| `--workspace` | 必填 | `string` |
+| `--from-file` | 必填 | `string` |
+| `--codex-admission` | 必填 | `string` |
+| `--codex-capacity` | 必填 | `string` |
+| `--codex-usage` | 可选 | `string` |
+| `--output` | 必填 | `string` |
+
+## `execution-codex-batch-status`
+
+- 可用范围：`cli`。
+- 是否写入：否。
+
+| 旗标 | 必填 | 取值类型 |
+| --- | --- | --- |
+| `--coordinator` | 必填 | `string` |
+
 ## `execution-codex-peer-evidence`
 
 - 可用范围：`cli`。
@@ -469,7 +526,15 @@
 | `--actor` | 可选 | `string` |
 | `--delivery` | 可选 | `string` |
 | `--prior` | 可选 | `string` |
+| `--timing` | 可选 | `string` |
 | `--output` | 必填 | `string` |
+
+## `execution-codex-polling-policy`
+
+- 可用范围：`cli`。
+- 是否写入：否。
+
+无旗标。
 
 ## `execution-evidence`
 
@@ -512,7 +577,8 @@
 | `--codex-capacity` | 可选 | `string` | `Timestamped native roster and observed limit` |
 | `--arguments` | 必填 | `string` | `{selection, argumentsValue} actual request JSON` |
 | `--codex-peer-worker` | 可选 | `boolean` |  |
-| `--codex-startup-evidence` | 可选 | `string` | `Same-ID Codex App Server thread/start response retained as {conversationId, sourceRef, raw, conversationPointer}` |
+| `--codex-single-root` | 可选 | `boolean` | `After successful authorized Codex dispatch preparation, bind the actual root thread to Engine library/project/work scope. Preserve raw project/list and thread/start evidence: select the unique native project matching the actual cwd, otherwise leave projectId null; ambiguity fails closed. Retain normal-root Economy policy and actual host model readback.` |
+| `--codex-startup-evidence` | 可选 | `string` | `Legacy peer uses {conversationId, sourceRef, raw, conversationPointer}; single-root also requires raw projectList, thread/start/read evidence and Economy execution-policy-resolve readback.` |
 | `--codex-admission` | 可选 | `string` |  |
 | `--codex-settings-intent` | 可选 | `string` | `Existing Owner decision and exact settings target source; never a query permission` |
 | `--prior-peer-receipt` | 可选 | `string` | `Exact validated prior Pack receipt required before a new Codex Pack application attempt` |
@@ -694,6 +760,7 @@
 | `--actor` | 必填 | `string` |
 | `--project-id` | 可选 | `string` |
 | `--timeout-ms` | 可选 | `integer` |
+| `--reuse` | 可选 | `json` |
 
 ## `gates-config-remove`
 
@@ -732,6 +799,7 @@
 | `--project-id` | 可选 | `string` |  |
 | `--decided-in` | 可选 | `string` | `minutes:<id>#D<n>` |
 | `--timeout-ms` | 可选 | `integer` |  |
+| `--reuse` | 可选 | `json` |  |
 
 ## `gates-plan`
 
@@ -747,6 +815,7 @@
 | `--release` | 可选 | `boolean` |
 | `--work-id` | 可选 | `list` |
 | `--project-id` | 可选 | `string` |
+| `--checks-from` | 可选 | `string` |
 
 ## `gates-run`
 
@@ -763,6 +832,8 @@
 | `--release` | 可选 | `boolean` |
 | `--work-id` | 可选 | `list` |
 | `--project-id` | 可选 | `string` |
+| `--checks-from` | 可选 | `string` |
+| `--gate-timeout-ms` | 可选 | `integer` |
 
 ## `host-probe`
 
@@ -1164,6 +1235,7 @@
 | 旗标 | 必填 | 取值类型 |
 | --- | --- | --- |
 | `--home` | 可选 | `string` |
+| `--project` | 可选 | `string` |
 
 ## `machine-settings-remove`
 
@@ -1175,6 +1247,7 @@
 | `--at` | 必填 | `instant` |
 | `--key` | 必填 | `string` |
 | `--home` | 可选 | `string` |
+| `--project` | 可选 | `string` |
 
 ## `machine-settings-set`
 
@@ -1201,6 +1274,7 @@
 | `--status` | 可选 | `string` |
 | `--limit` | 可选 | `integer` |
 | `--offset` | 可选 | `integer` |
+| `--query` | 可选 | `string` |
 
 ## `minutes-record`
 
@@ -1236,6 +1310,41 @@
 | `--id` | 可选 | `string` | `exactly-one-of(--id,--external-key)` |
 | `--external-key` | 可选 | `string` | `exactly-one-of(--id,--external-key)` |
 | `--status` | 可选 | `string` |  |
+
+## `minutes-supplement-batch`
+
+- 可用范围：`cli`。
+- 是否写入：是。
+
+| 旗标 | 必填 | 取值类型 |
+| --- | --- | --- |
+| `--workspace` | 可选 | `string` |
+| `--project-id` | 可选 | `string` |
+| `--from-file` | 必填 | `string` |
+| `--at` | 必填 | `instant` |
+| `--actor` | 可选 | `string` |
+| `--timeout-ms` | 可选 | `integer` |
+
+## `minutes-supplement-inventory`
+
+- 可用范围：`cli`。
+- 是否写入：否。
+
+| 旗标 | 必填 | 取值类型 |
+| --- | --- | --- |
+| `--workspace` | 可选 | `string` |
+| `--project-id` | 可选 | `string` |
+
+## `pending-actions`
+
+- 可用范围：`cli`。
+- 是否写入：否。
+
+| 旗标 | 必填 | 取值类型 |
+| --- | --- | --- |
+| `--workspace` | 可选 | `string` |
+| `--project` | 可选 | `string` |
+| `--project-id` | 可选 | `string` |
 
 ## `project-bindings-remove`
 
@@ -1378,7 +1487,19 @@
 | `--allow-trailing` | 可选 | `boolean` |  |
 | `--status` | 可选 | `string` |  |
 | `--project-id` | 可选 | `string` |  |
-| `--view` | 可选 | `enum` | `agent (omit for the full tcrn.recall.v1 response)` |
+| `--view` | 可选 | `enum` | `agent, candidates, or preview (omit for the full tcrn.recall.v1 response)` |
+
+## `recall-read`
+
+- 可用范围：`cli`。
+- 是否写入：否。
+
+| 旗标 | 必填 | 取值类型 | 写法 |
+| --- | --- | --- | --- |
+| `--workspace` | 可选 | `string` |  |
+| `--at` | 必填 | `instant` |  |
+| `--refs` | 必填 | `list` | `comma-separated candidate references, optionally user/knowledge:<id> or minutes:<id>#D<n>` |
+| `--full` | 可选 | `boolean` |  |
 
 ## `recover`
 
@@ -1390,6 +1511,24 @@
 | `--workspace` | 可选 | `string` |
 | `--at` | 必填 | `instant` |
 | `--timeout-ms` | 可选 | `integer` |
+
+## `rule-create`
+
+- 可用范围：`cli`。
+- 是否写入：是。
+
+| 旗标 | 必填 | 取值类型 | 写法 |
+| --- | --- | --- | --- |
+| `--id` | 必填 | `string` |  |
+| `--title` | 必填 | `string` |  |
+| `--body` | 必填 | `string` |  |
+| `--order` | 可选 | `integer` |  |
+| `--at` | 必填 | `instant` |  |
+| `--project` | 可选 | `string` |  |
+| `--actor` | 可选 | `string` |  |
+| `--project-id` | 可选 | `string` |  |
+| `--decided-in` | 可选 | `string` | `minutes:<id>#D<n>` |
+| `--timeout-ms` | 可选 | `integer` |  |
 
 ## `rule-disable`
 
@@ -1468,6 +1607,24 @@
 | `--project-id` | 可选 | `string` |
 | `--timeout-ms` | 可选 | `integer` |
 
+## `rule-update`
+
+- 可用范围：`cli`。
+- 是否写入：是。
+
+| 旗标 | 必填 | 取值类型 | 写法 |
+| --- | --- | --- | --- |
+| `--id` | 必填 | `string` |  |
+| `--title` | 可选 | `string` |  |
+| `--body` | 可选 | `string` |  |
+| `--order` | 可选 | `integer` |  |
+| `--at` | 必填 | `instant` |  |
+| `--project` | 可选 | `string` |  |
+| `--actor` | 可选 | `string` |  |
+| `--project-id` | 可选 | `string` |  |
+| `--decided-in` | 可选 | `string` | `minutes:<id>#D<n>` |
+| `--timeout-ms` | 可选 | `integer` |  |
+
 ## `settings-catalog`
 
 - 可用范围：`cli`。
@@ -1529,6 +1686,7 @@
 | `--restore` | 可选 | `string` |  |
 | `--language` | 可选 | `string` |  |
 | `--navigation` | 可选 | `boolean` |  |
+| `--project-root` | 可选 | `string` |  |
 | `--archive` | 可选 | `string` |  |
 | `--rollback` | 可选 | `boolean` |  |
 | `--managed-sections` | 可选 | `string` |  |
@@ -1953,6 +2111,7 @@
 
 | 旗标 | 必填 | 取值类型 |
 | --- | --- | --- |
+| `--expected-revision` | 可选 | `integer` |
 | `--blocked-criteria` | 可选 | `list` |
 | `--workspace` | 可选 | `string` |
 | `--at` | 必填 | `instant` |
